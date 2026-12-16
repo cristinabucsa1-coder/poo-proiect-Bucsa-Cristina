@@ -312,6 +312,7 @@ public:
 
 
 // PROGRAMUL PRINCIPAL
+// Functia principala a programului
 int main() {
 
     Magazin magazin;
