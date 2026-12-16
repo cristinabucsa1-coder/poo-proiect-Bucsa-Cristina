@@ -1,80 +1,103 @@
 
-# Proiect POO - Magazin Online
+# Proiect POO – Magazin Online
 
 ## 1. Descrierea proiectului
 
-Acest proiect reprezinta o aplicatie simpla
-pentru gestionarea unui magazin online.
+Acest proiect reprezintă o aplicație în C++ pentru gestionarea produselor unui magazin online.
 
-Programul permite adaugarea, afisarea,
-cautarea, modificarea si stergerea produselor.
+Programul permite administrarea produselor alimentare și electronice, oferind posibilitatea de a adăuga, afișa, căuta, modifica și șterge produse.
 
-Produsele pot fi alimentare sau electronice.
+## 2. Structura claselor
 
-## 2. Clasele proiectului
+Proiectul conține patru clase:
 
-Proiectul contine 4 clase:
+- **Produs** – clasa de bază. Conține ID-ul, numele și prețul produsului.
+- **ProdusAlimentar** – clasă derivată din Produs. Adaugă anul expirării.
+- **ProdusElectronic** – clasă derivată din Produs. Adaugă perioada de garanție.
+- **Magazin** – gestionează produsele prin intermediul unui vector de pointeri.
 
-- Produs: clasa de baza. Contine ID-ul,
-  numele si pretul produsului.
+Clasele ProdusAlimentar și ProdusElectronic moștenesc public clasa Produs.
 
-- ProdusAlimentar: clasa derivata din Produs.
-  Contine anul expirarii.
+## 3. Concepte POO utilizate
 
-- ProdusElectronic: clasa derivata din Produs.
-  Contine perioada de garantie.
+În cadrul proiectului au fost utilizate:
+- Încapsularea atributelor;
+- Moștenirea;
+- Polimorfismul prin metode virtuale și redefinirea acestora;
+- Constructor implicit, constructor cu parametri și constructor de copiere pentru clasa de bază;
+- Destructor virtual;
+- Atribut static și metodă statică;
+- Supraîncărcarea metodelor.
 
-- Magazin: gestioneaza produsele folosind
-  un vector.
+## 4. Funcționalități
 
-ProdusAlimentar si ProdusElectronic
-mostenesc clasa Produs.
+Aplicația permite:
+1. Afișarea tuturor produselor;
+2. Adăugarea unui produs alimentar sau electronic;
+3. Căutarea unui produs după ID;
+4. Modificarea prețului;
+5. Ștergerea unui produs;
+6. Afișarea statisticilor;
+7. Salvarea unui raport în fișierul `raport.out`.
 
-Clasa Magazin contine vectorul de produse.
+Produsele inițiale sunt citite din fișierul `date.in`.
 
-## 3. Functionalitati
+## 5. Fișierele proiectului
 
-- Afisarea produselor.
-- Adaugarea produselor.
-- Cautarea dupa ID.
-- Modificarea pretului.
-- Stergerea produselor.
-- Afisarea statisticilor.
-- Salvarea unui raport in raport.out.
+- `main.cpp` – conține codul sursă;
+- `date.in` – conține produsele inițiale;
+- `README.md` – descrierea proiectului și instrucțiunile de utilizare;
+- `AI.md` – documentarea utilizării asistentului AI;
+- `.gitignore` – fișierul pentru excluderea fișierelor generate.
 
-## 4. Fisiere
+Fișierul `raport.out` este creat automat la salvarea raportului.
 
-- main.cpp - codul sursa.
-- date.in - datele initiale.
-- raport.out - raportul generat de program.
+## 6. Compilare și rulare
 
-## 5. Compilare si rulare
+Pentru compilare se utilizează comanda:
 
-Programul se compileaza cu:
-
+```bash
 g++ main.cpp -o magazin
+```
 
-Se ruleaza cu:
+Pentru rulare:
 
+```bash
 ./magazin
+```
 
-Fisierul date.in trebuie sa fie in
-acelasi director cu programul.
+Pe Windows, programul poate fi pornit cu:
 
-## 6. Exemplu de rulare
+```bash
+magazin.exe
+```
 
-La pornire sunt incarcate 6 produse.
+Fișierul `date.in` trebuie să se afle în același director din care este pornit programul.
 
-Se poate selecta optiunea 1 pentru afisarea
-produselor sau optiunea 6 pentru statistici.
+## 7. Exemplu de rulare
 
-Optiunea 0 inchide programul.
+La pornirea programului sunt citite cele 6 produse din fișierul `date.in`.
 
-## 7. Tehnologii utilizate
+Exemplu de meniu:
 
-- C++
-- Programare orientata pe obiecte
-- Mostenire
-- Incapsulare
-- Vectori
-- Fisiere
+```text
+===== MAGAZIN ONLINE =====
+1. Afisare produse
+2. Adaugare produs
+3. Cautare produs
+4. Modificare pret
+5. Stergere produs
+6. Statistici
+7. Salvare raport
+0. Iesire
+Alege optiunea:
+```
+
+Prin alegerea opțiunii 1 sunt afișate produsele, iar prin opțiunea 6 sunt calculate statisticile magazinului.
+
+## 8. Tehnologii utilizate
+
+- Limbajul C++;
+- Programare orientată pe obiecte;
+- Vectori și pointeri;
+- Fișiere pentru citire și scriere.
